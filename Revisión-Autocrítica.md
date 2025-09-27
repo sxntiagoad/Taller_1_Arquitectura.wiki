@@ -1,6 +1,6 @@
 ## Revisión Autocrítica - EAFINDERS
-### Parámetros de calidad del software
-### 1. Usabilidad
+
+## 1. Usabilidad
 ### Aspectos que cumple:
 * Interfaz intuitiva: Navegación clara con navbar que incluye Home, Foros, búsqueda y perfil
 * Feedback visual: Mensajes de éxito/error implementados con Django messages
@@ -18,7 +18,7 @@
 * Desarrollar modales de confirmación
 * Contratar consultoría UX/UI para mejoras de diseño
 
-### 2. Compatibilidad
+## 2. Compatibilidad
 ### Aspectos que cumple:
 * Framework responsivo: Bootstrap 5.3.3 asegura compatibilidad cross-browser
 * Estándares web: HTML5 semántico en templates
@@ -32,7 +32,7 @@
 * Implementar fallbacks locales para CDN
 * Suite de pruebas automatizadas cross-browser
 
-### 3. Rendimiento
+## 3. Rendimiento
 ### Aspectos que cumple:
 * ORM optimizado: Django ORM con consultas eficientes
 * Paginación implícita: En listados de usuarios y foros
@@ -47,7 +47,7 @@
 * CDN para archivos estáticos (AWS CloudFront)
 * Herramientas de compresión de imágenes
 
-### 4. Seguridad
+## 4. Seguridad
 ### Aspectos que cumple:
 * Autenticación personalizada: Sistema robusto con `AbstractBaseUser`
 * Validación de email: Regex para dominio @eafit.edu.co
