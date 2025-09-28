@@ -3,7 +3,8 @@ Implementamos inversión de dependencias para la clase que se encargaba de manej
 # ¿Como implementamos la inversión de dependencias?
 
 * Primero definimos una interfaz llamada IUsuarioRepository que nada mas define los metodos que necesita el servicio sin importar como se implementen(cualquier ORM, o las distintas fuentes de datos).
-`class IUsuarioRepository(ABC):
+```python
+class IUsuarioRepository(ABC):
     @abstractmethod
     def get_all(self):
         pass
@@ -18,10 +19,12 @@ Implementamos inversión de dependencias para la clase que se encargaba de manej
     
     @abstractmethod
     def filter_by_semestre(self, queryset, semestre):
-        pass`
+        pass
+```
 
 * Segundo creamos un service llamado "UsuarioSearchService" que depende de la abstracción o interfaz que ya definimos, no de implementaciones concretas, aqui esta la magia de la inversion porque el modulo de alto nivel que es este service, ya no conoce los detalles de uno de bajo nivel.
-`class IUsuarioRepository(ABC):
+```python
+class IUsuarioRepository(ABC):
 class UsuarioSearchService:
     def __init__(self, usuario_repository: IUsuarioRepository):
         self.usuario_repository = usuario_repository
@@ -35,10 +38,12 @@ class UsuarioSearchService:
             usuarios = self.usuario_repository.filter_by_carrera(usuarios, carrera)
         if semestre:
             usuarios = self.usuario_repository.filter_by_semestre(usuarios, semestre)
-        return usuarios`
+        return usuarios
+```
 
 * Tercero implementamos ahora si la abstraccion llamada "DjangoUsuarioRepository" donde colocamos todos la implementacion especifica que requiere django ORM, este modulo de bajo nivel ahora depende de la abstracción definida por el alto nivel.
-`class DjangoUsuarioRepository(IUsuarioRepository):
+```python
+class DjangoUsuarioRepository(IUsuarioRepository):
     def get_all(self):
         return Usuario.objects.all()
     
@@ -53,9 +58,12 @@ class UsuarioSearchService:
         return queryset.filter(carrera=carrera)
     
     def filter_by_semestre(self, queryset, semestre):
-        return queryset.filter(semestre=semestre)`
+        return queryset.filter(semestre=semestre)
+```
+
 * Cuarto ya inyectamos la dependencia en la vista creando la implementacion correcta y pasandosela al servicio
-`def buscar_usuarios(request):
+```python
+def buscar_usuarios(request):
     form = BuscarUsuarioForm(request.GET)
     
     # inversion de dependencias: el modulo de alto nivel recibe la implementacion
@@ -71,4 +79,5 @@ class UsuarioSearchService:
             semestre=form.cleaned_data.get('semestre')
         )
     
-    return render(request, 'buscar_usuarios.html', {'form': form, 'usuarios': usuarios})`
+    return render(request, 'buscar_usuarios.html', {'form': form, 'usuarios': usuarios})
+```
