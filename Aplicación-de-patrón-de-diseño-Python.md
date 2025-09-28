@@ -110,3 +110,52 @@ class Amistad(models.Model):
 
     def __str__(self):
 ```
+views.py - Vista que usan el patron
+```python
+@login_required
+def enviar_solicitud_amistad(request, user_id):
+    """Vista para enviar solicitud de amistad usando el patrón Observer"""
+    user_destino = get_object_or_404(Usuario, id=user_id)
+    
+    if request.user == user_destino:
+        messages.error(request, 'No puedes enviarte una solicitud de amistad a ti mismo')
+        return redirect('profile', user_id=user_id)
+    
+    try:
+        # Usar el subject para enviar la solicitud
+        amistad_subject.enviar_solicitud(request.user, user_destino)
+        messages.success(request, f'Solicitud de amistad enviada a {user_destino.nombres}')
+    except ValueError as e:
+        messages.error(request, str(e))
+    
+    return redirect('profile', user_id=user_id)
+
+@login_required
+def aceptar_solicitud_amistad(request, solicitud_id):  # ✅ Cambiar de amistad_id a solicitud_id
+    """Vista para aceptar solicitud de amistad usando el patrón Observer"""
+    amistad = get_object_or_404(Amistad, id=solicitud_id, user2=request.user, estado='pendiente')
+    
+    try:
+        # Usar el subject para aceptar la solicitud
+        amistad_subject.aceptar_solicitud(amistad)
+        messages.success(request, f'Solicitud de amistad de {amistad.user1.nombres} aceptada')
+    except Exception as e:
+        messages.error(request, f'Error al aceptar solicitud: {str(e)}')
+    
+    return redirect('Notificaciones')
+
+@login_required
+def rechazar_solicitud_amistad(request, solicitud_id):  # ✅ Cambiar de amistad_id a solicitud_id
+    """Vista para rechazar solicitud de amistad usando el patrón Observer"""
+    amistad = get_object_or_404(Amistad, id=solicitud_id, user2=request.user, estado='pendiente')
+    
+    try:
+        # Usar el subject para rechazar la solicitud
+        amistad_subject.rechazar_solicitud(amistad)
+        messages.success(request, f'Solicitud de amistad de {amistad.user1.nombres} rechazada')
+    except Exception as e:
+        messages.error(request, f'Error al rechazar solicitud: {str(e)}')
+    
+    return redirect('Notificaciones')
+
+```
