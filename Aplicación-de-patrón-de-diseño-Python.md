@@ -87,4 +87,26 @@ amistad_subject.attach(NotificacionEmailObserver())
 ```
 ## Cambios
 Models.py - Modelo Limpio
+Lo que se buscaba era:
+✅ Responsabilidad Única
+Solo define estructura de datos
+Sin lógica de negocio mezclada
+Sin dependencias de notificaciones
+✅ Principio ORM
+El modelo representa solo la tabla de base de datos
+Django ORM maneja persistencia
+Fácil de migrar y mantener
+```python
+class Amistad(models.Model):
+    """Modelo que SOLO maneja datos - sin lógica de negocio"""
+    user1 = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='amigos_user1', on_delete=models.CASCADE)
+    user2 = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='amigos_user2', on_delete=models.CASCADE)
+    estado = models.CharField(max_length=20, choices=[
+        ('pendiente', 'Pendiente'), 
+        ('aceptada', 'Aceptada'), 
+        ('rechazada', 'Rechazada')
+    ], default='pendiente')
+    fecha_amistad = models.DateTimeField(auto_now_add=True)
 
+    def __str__(self):
+```
