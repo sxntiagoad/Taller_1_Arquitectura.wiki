@@ -131,7 +131,7 @@ def enviar_solicitud_amistad(request, user_id):
     return redirect('profile', user_id=user_id)
 
 @login_required
-def aceptar_solicitud_amistad(request, solicitud_id):  # ✅ Cambiar de amistad_id a solicitud_id
+def aceptar_solicitud_amistad(request, solicitud_id): 
     """Vista para aceptar solicitud de amistad usando el patrón Observer"""
     amistad = get_object_or_404(Amistad, id=solicitud_id, user2=request.user, estado='pendiente')
     
@@ -145,7 +145,7 @@ def aceptar_solicitud_amistad(request, solicitud_id):  # ✅ Cambiar de amistad_
     return redirect('Notificaciones')
 
 @login_required
-def rechazar_solicitud_amistad(request, solicitud_id):  # ✅ Cambiar de amistad_id a solicitud_id
+def rechazar_solicitud_amistad(request, solicitud_id): 
     """Vista para rechazar solicitud de amistad usando el patrón Observer"""
     amistad = get_object_or_404(Amistad, id=solicitud_id, user2=request.user, estado='pendiente')
     
