@@ -1,6 +1,7 @@
-# Patrones de diseño de DJANGO aplicados en EAFINDERS
+Dentro del desarrollo de la aplicación EAFINDERS, se implementaron dos patrones de diseño propios del framework Django con el fin de mejorar la organización, reutilización y mantenibilidad del código:
 
-## 1. Observer
-- **Dónde**: `views.py` (`enviar_solicitud_amistad`, `aceptar_solicitud_amistad`, `rechazar_solicitud_amistad`) junto con `observers.py`.
-- **Por qué**: permite reaccionar automáticamente a los cambios en solicitudes de amistad sin acoplar la vista a la lógica de notificación.
-- **Beneficio**: facilita extender el comportamiento (ejemplo: enviar notificación por email) sin modificar las vistas.
+Class-Based Views (CBV) vs Function-Based Views (FBV)
+
+Managers y QuerySets personalizados
+
+La elección de estos patrones se basó en las necesidades específicas del proyecto y en las buenas prácticas recomendadas para aplicaciones Django escalables.
