@@ -8,7 +8,7 @@ La elección de estos patrones se basó en las necesidades específicas del proy
 
 # 1. Class-Based Views (CBV)
 
-# Decisión
+## Decisión
 
 En la versión original del proyecto, la mayoría de las vistas estaban implementadas como Function-Based Views (FBV). Aunque los FBV son sencillos y fáciles de entender, a medida que las funcionalidades crecen, tienden a volverse repetitivas y difíciles de mantener.
 
