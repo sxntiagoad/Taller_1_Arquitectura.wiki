@@ -173,3 +173,95 @@ class ForoListView(ListView):
 * Mayor extensibilidad: se pueden agregar mixins, permisos o validaciones sin reescribir la vista completa.
 
 * Claridad en responsabilidades: el flujo queda encapsulado en una clase clara y reutilizable.
+
+# 2. Managers y QuerySets Personalizados
+
+## Decisión
+
+La lógica de negocio relacionada con consultas de datos estaba dispersa en las vistas y servicios. Esto violaba el principio “fat models, skinny views”, ya que las vistas hacían demasiado trabajo filtrando y organizando datos.
+
+Para mejorar esta situación, se decidió mover esa lógica hacia Managers y QuerySets personalizados, particularmente en los modelos Foro y Amistad.
+
+### Queryset para foros
+```python
+class ForoQuerySet(models.QuerySet):
+    def recientes(self, dias=7):
+        return self.filter(fecha_creacion__gte=timezone.now() - timedelta(days=dias))
+
+    def populares(self, min_likes=10):
+        return self.annotate(num_likes=models.Count("likes")).filter(num_likes__gte=min_likes)
+
+    def por_etiqueta(self, etiqueta_nombre):
+        return self.filter(etiquetas__nombre__iexact=etiqueta_nombre)
+```
+### Manager para Foros:
+
+```python
+class ForoManager(models.Manager):
+    def get_queryset(self):
+        return ForoQuerySet(self.model, using=self._db)
+
+    def recientes(self, dias=7):
+        return self.get_queryset().recientes(dias)
+
+    def populares(self, min_likes=10):
+        return self.get_queryset().populares(min_likes)
+
+    def por_etiqueta(self, etiqueta_nombre):
+        return self.get_queryset().por_etiqueta(etiqueta_nombre)
+
+```
+
+### Integración en el modelo:
+
+```python
+class Foro(models.Model):
+    titulo = models.CharField(max_length=255)
+    descripcion = models.TextField()
+    creador = models.ForeignKey("Usuario", on_delete=models.CASCADE)
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+    foto_foro = models.ImageField(upload_to="foros_media/", blank=True, null=True)
+    likes = models.ManyToManyField("Usuario", related_name="foros_likes", blank=True)
+    etiquetas = models.ManyToManyField("Etiqueta", related_name="foros", blank=True)
+
+    objects = ForoManager()
+
+    def total_likes(self):
+        return self.likes.count()
+
+    def __str__(self):
+        return self.titulo
+```
+
+### Uso en vistas o servicios
+
+```python
+# Foros de la última semana
+foros_recientes = Foro.objects.recientes()
+
+# Foros populares con más de 20 likes
+foros_populares = Foro.objects.populares(20)
+
+# Foros de la etiqueta "Python"
+python_foros = Foro.objects.por_etiqueta("Python")
+```
+### Beneficios
+
+* Se centraliza la lógica de negocio: las vistas quedan más ligeras.
+
+* Mayor reutilización: cualquier vista, API o servicio puede reutilizar los mismos métodos.
+
+* Consultas más legibles: en lugar de escribir filtros complejos en cada vista, se usan métodos claros (recientes(), populares(), etc.).
+# Conclusión 
+Conclusión
+
+La implementación de Class-Based Views (CBV) y Managers/QuerySets personalizados permitió mejorar la arquitectura de EAFINDERS al aplicar patrones propios de Django que promueven:
+
+* Reutilización del código
+
+* Claridad en la organización
+
+* Mayor facilidad de mantenimiento
+
+* Escalabilidad para futuras funcionalidades
+
