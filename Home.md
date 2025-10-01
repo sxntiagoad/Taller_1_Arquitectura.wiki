@@ -9,4 +9,3 @@
 - [Inversión de Dependencias](https://github.com/sxntiagoad/Taller_1_Arquitectura/wiki/Inversi%C3%B3n-de-dependencias)
 - [Aplicación de patrón de diseño Python](https://github.com/sxntiagoad/Taller_1_Arquitectura/wiki/Aplicaci%C3%B3n-de-patr%C3%B3n-de-dise%C3%B1o-Python)
 - [Aplicación de patrón de diseño Django](https://github.com/sxntiagoad/Taller_1_Arquitectura/wiki/Aplicaci%C3%B3n-de-patr%C3%B3n-de-dise%C3%B1o-Django)
-- [Bono](https://github.com/sxntiagoad/Taller_1_Arquitectura/wiki/Bono)
