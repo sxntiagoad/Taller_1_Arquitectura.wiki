@@ -168,8 +168,8 @@ class ForoListView(ListView):
 ```
 ## Beneficios de este cambio
 
-### Menos código repetido: Django ya gestiona el flujo de creación con CreateView.
+* Menos código repetido: Django ya gestiona el flujo de creación con CreateView.
 
-### Mayor extensibilidad: se pueden agregar mixins, permisos o validaciones sin reescribir la vista completa.
+* Mayor extensibilidad: se pueden agregar mixins, permisos o validaciones sin reescribir la vista completa.
 
-### Claridad en responsabilidades: el flujo queda encapsulado en una clase clara y reutilizable.
+* Claridad en responsabilidades: el flujo queda encapsulado en una clase clara y reutilizable.
